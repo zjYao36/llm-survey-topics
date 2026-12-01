@@ -1,0 +1,74 @@
+[
+  {
+    "file": "figures/kimi-k3-figure9.png",
+    "title": "Figure 9",
+    "source": "https://arxiv.org/pdf/2607.24653v2",
+    "pdf_page": 15,
+    "section": "4.2.2",
+    "extraction": "Unaltered figure/equation region rendered from official PDF; annotations outside image",
+    "pdf_clip_points": [
+      116,
+      181,
+      499,
+      437
+    ],
+    "width": 1915,
+    "height": 1280,
+    "sha256": "c12e8abeeb019723bdd1befde840f1fd16b1ef3b0025d646d794383e6fa6af1f",
+    "checked_at": "2026-11-15"
+  },
+  {
+    "file": "figures/kimi-k3-figure8.png",
+    "title": "Figure 8",
+    "source": "https://arxiv.org/pdf/2607.24653v2",
+    "pdf_page": 13,
+    "section": "4.1.2",
+    "extraction": "Unaltered figure/equation region rendered from official PDF; annotations outside image",
+    "pdf_clip_points": [
+      117,
+      56,
+      495,
+      220
+    ],
+    "width": 1890,
+    "height": 820,
+    "sha256": "71ea8fb3ab1fb996ffc08b9e1e1a8a8c6f854c092cf9019c25e4e5e624e9d097",
+    "checked_at": "2026-11-15"
+  },
+  {
+    "file": "figures/kimi-k3-equation15.png",
+    "title": "Equation 15",
+    "source": "https://arxiv.org/pdf/2607.24653v2",
+    "pdf_page": 14,
+    "section": "4.1.3",
+    "extraction": "Unaltered figure/equation region rendered from official PDF; annotations outside image",
+    "pdf_clip_points": [
+      145,
+      76,
+      544,
+      115
+    ],
+    "width": 1995,
+    "height": 195,
+    "sha256": "0bfb3cb3748377334d9cacebb350cec28669eccf1db2b96cea521f4e6cb93f95",
+    "checked_at": "2026-11-15"
+  },
+  {
+    "file": "figures/kimi-k25-equation1.png",
+    "title": "Equation 1",
+    "source": "https://arxiv.org/pdf/2602.02276v2",
+    "pdf_page": 8,
+    "section": "4.4.2",
+    "extraction": "Unaltered figure/equation region rendered from official PDF; annotations outside image",
+    "pdf_clip_points": [
+      99,
+      355,
+      544,
+      394
+    ],
+    "width": 2225,
+    "height": 195,
+    "sha256": "5ce77a4b79670020036d7b6885ac092d91338c78dfe13fc5b4aae883c6ee9d68",
+    "checked_at": "2026-11-15"
+  }
+]

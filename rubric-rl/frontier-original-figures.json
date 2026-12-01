@@ -1,0 +1,294 @@
+[
+  {
+    "file": "figures/kimi-k3-figure9.png",
+    "title": "Figure 9",
+    "source": "https://arxiv.org/pdf/2607.24653v2",
+    "pdf_page": 15,
+    "section": "4.2.2",
+    "extraction": "Unaltered figure/equation region rendered from official PDF; annotations outside image",
+    "pdf_clip_points": [
+      116,
+      181,
+      499,
+      437
+    ],
+    "width": 1915,
+    "height": 1280,
+    "sha256": "c12e8abeeb019723bdd1befde840f1fd16b1ef3b0025d646d794383e6fa6af1f",
+    "checked_at": "2026-11-15"
+  },
+  {
+    "file": "figures/kimi-k3-figure8.png",
+    "title": "Figure 8",
+    "source": "https://arxiv.org/pdf/2607.24653v2",
+    "pdf_page": 13,
+    "section": "4.1.2",
+    "extraction": "Unaltered figure/equation region rendered from official PDF; annotations outside image",
+    "pdf_clip_points": [
+      117,
+      56,
+      495,
+      220
+    ],
+    "width": 1890,
+    "height": 820,
+    "sha256": "71ea8fb3ab1fb996ffc08b9e1e1a8a8c6f854c092cf9019c25e4e5e624e9d097",
+    "checked_at": "2026-11-15"
+  },
+  {
+    "file": "figures/kimi-k3-equation15.png",
+    "title": "Equation 15",
+    "source": "https://arxiv.org/pdf/2607.24653v2",
+    "pdf_page": 14,
+    "section": "4.1.3",
+    "extraction": "Unaltered figure/equation region rendered from official PDF; annotations outside image",
+    "pdf_clip_points": [
+      145,
+      76,
+      544,
+      115
+    ],
+    "width": 1995,
+    "height": 195,
+    "sha256": "0bfb3cb3748377334d9cacebb350cec28669eccf1db2b96cea521f4e6cb93f95",
+    "checked_at": "2026-11-15"
+  },
+  {
+    "file": "figures/kimi-k25-equation1.png",
+    "title": "Equation 1",
+    "source": "https://arxiv.org/pdf/2602.02276v2",
+    "pdf_page": 8,
+    "section": "4.4.2",
+    "extraction": "Unaltered figure/equation region rendered from official PDF; annotations outside image",
+    "pdf_clip_points": [
+      99,
+      355,
+      544,
+      394
+    ],
+    "width": 2225,
+    "height": 195,
+    "sha256": "5ce77a4b79670020036d7b6885ac092d91338c78dfe13fc5b4aae883c6ee9d68",
+    "checked_at": "2026-11-15"
+  },
+  {
+    "id": "deepseek-v4-figure7",
+    "file": "figures/deepseek-v4-figure7.png",
+    "label": "DeepSeek V4 · Figure 7",
+    "source": "https://arxiv.org/pdf/2606.19348v1",
+    "pdf_page": 31,
+    "section": "§5–6",
+    "credit": "DeepSeek-AI, DeepSeek-V4 Technical Report (v1)",
+    "alt": "工具轨迹保留推理，普通聊天清理旧推理",
+    "width": 873,
+    "height": 1182,
+    "sha256": "0cb1c399c2ed90b7524a12c678e6b4c22e2242a72a93f3d56208e0bae1b33402",
+    "pdf_clip_points": [
+      150,
+      80,
+      441,
+      474
+    ],
+    "checked_at": "2026-11-15"
+  },
+  {
+    "id": "deepseek-v4-equation29",
+    "file": "figures/deepseek-v4-equation29.png",
+    "label": "DeepSeek V4 · Equation 29",
+    "source": "https://arxiv.org/pdf/2606.19348v1",
+    "pdf_page": 32,
+    "section": "§5–6",
+    "credit": "DeepSeek-AI, DeepSeek-V4 Technical Report (v1)",
+    "alt": "多教师 reverse-KL OPD 的训练目标",
+    "width": 963,
+    "height": 138,
+    "sha256": "e773b03187bc27ada921c8cb30846d61d44851c42f200afa58e3327943556689",
+    "pdf_clip_points": [
+      210,
+      684,
+      531,
+      730
+    ],
+    "checked_at": "2026-11-15"
+  },
+  {
+    "id": "deepseek-v4-figure10",
+    "file": "figures/deepseek-v4-figure10.png",
+    "label": "DeepSeek V4 · Figure 10",
+    "source": "https://arxiv.org/pdf/2606.19348v1",
+    "pdf_page": 41,
+    "section": "§5–6",
+    "credit": "DeepSeek-AI, DeepSeek-V4 Technical Report (v1)",
+    "alt": "不同推理 effort 的质量与 token 成本",
+    "width": 1386,
+    "height": 666,
+    "sha256": "aab860c2fd2c6ebc20a4884ecb107b6d48d92900620cd0e6e777b2dc47190ca4",
+    "pdf_clip_points": [
+      68,
+      80,
+      530,
+      302
+    ],
+    "checked_at": "2026-11-15"
+  },
+  {
+    "id": "glm5-figure5",
+    "file": "figures/glm5-figure5.png",
+    "label": "GLM-5 · Figure 5",
+    "source": "https://arxiv.org/pdf/2602.15763v2",
+    "pdf_page": 4,
+    "section": "§3–4",
+    "credit": "GLM Team, GLM-5 (v2, 2026-02-24)",
+    "alt": "总流程及早期阶段老师 logits → cross-stage distillation",
+    "width": 1182,
+    "height": 735,
+    "sha256": "4c317ed173fa609ace86dc2da5a5560e42677f48652237f9fa5bc2eba0ff44e6",
+    "pdf_clip_points": [
+      110,
+      70,
+      504,
+      315
+    ],
+    "checked_at": "2026-11-15"
+  },
+  {
+    "id": "glm5-equations3-5",
+    "file": "figures/glm5-equations3-5.png",
+    "label": "GLM-5 · Equations 3–5",
+    "source": "https://arxiv.org/pdf/2602.15763v2",
+    "pdf_page": 17,
+    "section": "§3–4",
+    "credit": "GLM Team, GLM-5 (v2, 2026-02-24)",
+    "alt": "为什么异步 rollout 必须记录 token logprob；偏离过大的 token 不参加梯度",
+    "width": 1206,
+    "height": 360,
+    "sha256": "e3bdf180a2781d774d172d02603f5e0a84c33b62d4d84ffd6189e265fd6a94e4",
+    "pdf_clip_points": [
+      106,
+      102,
+      508,
+      222
+    ],
+    "checked_at": "2026-11-15"
+  },
+  {
+    "id": "glm5-figure9",
+    "file": "figures/glm5-figure9.png",
+    "label": "GLM-5 · Figure 9",
+    "source": "https://arxiv.org/pdf/2602.15763v2",
+    "pdf_page": 20,
+    "section": "§3–4",
+    "credit": "GLM Team, GLM-5 (v2, 2026-02-24)",
+    "alt": "训练中出现截断长内容和操纵间距，说明细分奖励仍需验证器防作弊",
+    "width": 1194,
+    "height": 810,
+    "sha256": "83d1fc3ccc4ccf5855532fe42f42026d8b7ed445710164b0cfe037cf3336df9c",
+    "pdf_clip_points": [
+      108,
+      418,
+      506,
+      688
+    ],
+    "checked_at": "2026-11-15"
+  },
+  {
+    "id": "mimo-v26-figure7",
+    "file": "figures/mimo-v26-figure7.png",
+    "label": "MiMo-V2.6 · Figure 7 · GRS / GAR",
+    "source": "https://arxiv.org/pdf/2610.11959v1",
+    "pdf_page": 17,
+    "section": "§4.3",
+    "credit": "LLM-Core Xiaomi, MiMo-V2.6 (v1, 2026)",
+    "alt": "MiMoV2.6两种分组评分方案：离线标准生成与在线优势重分配",
+    "width": 1816,
+    "height": 1004,
+    "sha256": "8cc1649a6eac84149a4240e75df6a18aea1f06040c951642820b4f7ae57d10e3",
+    "pdf_clip_points": [
+      71,
+      84,
+      525,
+      335
+    ],
+    "checked_at": "2026-11-15"
+  },
+  {
+    "id": "mimo-v26-equation3",
+    "file": "figures/mimo-v26-equation3.png",
+    "label": "MiMo-V2.6 · Equation 3 · 优势重分配",
+    "source": "https://arxiv.org/pdf/2610.11959v1",
+    "pdf_page": 18,
+    "section": "§4.3.2",
+    "credit": "LLM-Core Xiaomi, MiMo-V2.6 (v1, 2026)",
+    "alt": "MiMoV2.6未截断的优势重分配公式",
+    "width": 1312,
+    "height": 156,
+    "sha256": "1a6e41dcf602038376a7df35ffab41bdae799a5c1975ae70a03a9e9a186bd552",
+    "pdf_clip_points": [
+      200,
+      418,
+      528,
+      457
+    ],
+    "checked_at": "2026-11-15"
+  },
+  {
+    "id": "mimo-v26-figure8",
+    "file": "figures/mimo-v26-figure8.png",
+    "label": "MiMo-V2.6 · Figure 8 · GAR 对照实验",
+    "source": "https://arxiv.org/pdf/2610.11959v1",
+    "pdf_page": 19,
+    "section": "§4.3.2",
+    "credit": "LLM-Core Xiaomi, MiMo-V2.6 (v1, 2026)",
+    "alt": "Flash代码单域训练对照：通过率、平均交互轮数与token长度",
+    "width": 1820,
+    "height": 656,
+    "sha256": "2d5b19d5a681c7e4655ecb240c9d168eb635c659a3df0874adc457b720fe5d87",
+    "pdf_clip_points": [
+      70,
+      87,
+      525,
+      251
+    ],
+    "checked_at": "2026-11-15"
+  },
+  {
+    "id": "mimo-v26-figure13",
+    "file": "figures/mimo-v26-figure13.png",
+    "label": "MiMo-V2.6 · Figure 13 · MOPD²",
+    "source": "https://arxiv.org/pdf/2610.11959v1",
+    "pdf_page": 25,
+    "section": "§5.6",
+    "credit": "LLM-Core Xiaomi, MiMo-V2.6 (v1, 2026)",
+    "alt": "MiMo多前缀多教师在线蒸馏流程",
+    "width": 1456,
+    "height": 964,
+    "sha256": "9d87cafdfaf4696699d19d2f785c210b8ab996e16578685185c197ae2ebff0f5",
+    "pdf_clip_points": [
+      117,
+      83,
+      481,
+      324
+    ],
+    "checked_at": "2026-11-15"
+  },
+  {
+    "id": "gagar-figure4",
+    "file": "figures/gagar-figure4.png",
+    "label": "GAGAR · Figure 4",
+    "source": "https://arxiv.org/pdf/2609.32577v1",
+    "pdf_page": 10,
+    "section": "§4.4 Credit balance",
+    "credit": "Xiaomi MiMo Team, Groupwise Agentic Grading and Advantage Redistribution (2026), v1",
+    "alt": "仅质量减权与优势重分配对比：策略熵、策略梯度损失、训练长度及 DeepSWE 通过率、轮数、token 长度",
+    "width": 1820,
+    "height": 1072,
+    "sha256": "2c02a41c6fb9bd843982f059f17399a031f2a68db3ef3518dcffc0649cd3b93f",
+    "pdf_clip_points": [
+      70,
+      82,
+      525,
+      350
+    ],
+    "checked_at": "2026-11-15"
+  }
+]

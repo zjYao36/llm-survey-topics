@@ -1,0 +1,574 @@
+{
+  "verified_at": "2026-10-22",
+  "status": "作者报告的数据转录；未独立复现实验。差值与速度比据原表计算。",
+  "la2020": {
+    "source": "https://proceedings.mlr.press/v119/katharopoulos20a/katharopoulos20a.pdf#page=7",
+    "latency_source": "https://proceedings.mlr.press/v119/katharopoulos20a/katharopoulos20a-supp.pdf#page=3",
+    "table": "正文 Table 1；补充 Table 2(a)",
+    "setting": "MNIST 784像素自回归；8层/8头/embedding256，250 epochs；GPU推理batch=1。",
+    "rows": [
+      [
+        "Softmax（保留KV cache）",
+        0.621,
+        10.4
+      ],
+      [
+        "Linear Attention",
+        0.644,
+        7.3
+      ]
+    ],
+    "columns": [
+      "method",
+      "MNIST_bits_per_dim",
+      "GPU_latency_s_batch1"
+    ]
+  },
+  "delta2021": {
+    "source": "https://proceedings.mlr.press/v139/schlag21a/schlag21a.pdf#page=8",
+    "table": "Table 2",
+    "setting": "WikiText-103；Small≈40M、D128、L256；Medium≈90M、D256、L384；16层/8头；delta额外16K/33K门参数。",
+    "rows": [
+      [
+        "Linear Transformer / sum",
+        38.3,
+        33.0
+      ],
+      [
+        "Delta Network / delta",
+        35.5,
+        31.5
+      ],
+      [
+        "Performer / sum",
+        39.6,
+        33.8
+      ],
+      [
+        "Performer / delta",
+        37.2,
+        31.8
+      ],
+      [
+        "Softmax Transformer",
+        34.1,
+        29.6
+      ]
+    ],
+    "columns": [
+      "method",
+      "small_test_PPL",
+      "medium_test_PPL"
+    ]
+  },
+  "gdn_ablation": {
+    "source": "https://arxiv.org/pdf/2412.06464v3#page=22",
+    "table": "Appendix B.2, Table S.1",
+    "setting": "400M参数，15B tokens，同FineWeb-Edu子集；head dim128。",
+    "rows": [
+      [
+        "换为普通 delta rule",
+        30.87,
+        45.12
+      ],
+      [
+        "Gated DeltaNet",
+        27.35,
+        47.26
+      ],
+      [
+        "移除短卷积",
+        28.95,
+        46.16
+      ],
+      [
+        "移除输出门",
+        29.12,
+        45.46
+      ],
+      [
+        "移除输出归一化",
+        27.55,
+        47.07
+      ]
+    ],
+    "columns": [
+      "method",
+      "Avg_PPL",
+      "Avg_Acc_percent_including_LAMBADA"
+    ]
+  },
+  "gdn_main": {
+    "source": "https://arxiv.org/pdf/2412.06464v3#page=7",
+    "table": "Table 3",
+    "setting": "1.3B参数，100B FineWeb-Edu tokens，训练长度4K，相同Llama2 tokenizer。",
+    "rows": [
+      [
+        "DeltaNet",
+        17.71,
+        16.88,
+        52.14
+      ],
+      [
+        "Mamba2",
+        16.56,
+        12.56,
+        54.89
+      ],
+      [
+        "Gated DeltaNet",
+        16.42,
+        12.17,
+        55.32
+      ]
+    ],
+    "columns": [
+      "model",
+      "WikiText_PPL",
+      "LAMBADA_PPL",
+      "task_average_percent_including_LAMBADA"
+    ]
+  },
+  "gdn_retrieval": {
+    "source": "https://arxiv.org/pdf/2412.06464v3#page=5",
+    "table": "Table 2",
+    "setting": "同1.3B/100B训练模型；zero-shot准确率(%)，训练长度4K；8K为长度外推。",
+    "lengths": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "tasks": [
+      {
+        "name": "S-NIAH-2 · 数字检索",
+        "delta": [
+          98.4,
+          45.6,
+          18.6,
+          14.4
+        ],
+        "gdn": [
+          100.0,
+          99.8,
+          92.2,
+          29.6
+        ]
+      },
+      {
+        "name": "S-NIAH-1 · Passkey 检索",
+        "delta": [
+          97.4,
+          96.8,
+          99.0,
+          98.8
+        ],
+        "gdn": [
+          98.4,
+          88.4,
+          91.4,
+          91.8
+        ]
+      }
+    ]
+  },
+  "kda_base": {
+    "source": "https://arxiv.org/pdf/2510.26692v2#page=11",
+    "table": "Table 3",
+    "setting": "48B总参/3B激活，1.4T相同语料tokens，4K训练长度，相同训练配方；对照是GDN-H和KDA混合模型。",
+    "rows": [
+      [
+        "HellaSwag",
+        81.7,
+        82.2,
+        82.9
+      ],
+      [
+        "ARC-Challenge",
+        64.6,
+        66.5,
+        67.3
+      ],
+      [
+        "WinoGrande",
+        78.1,
+        77.9,
+        78.6
+      ],
+      [
+        "BBH",
+        71.6,
+        70.6,
+        72.9
+      ],
+      [
+        "MMLU",
+        71.6,
+        72.2,
+        73.8
+      ],
+      [
+        "MMLU-Pro",
+        47.2,
+        47.9,
+        51.0
+      ],
+      [
+        "TriviaQA",
+        68.9,
+        70.1,
+        71.7
+      ],
+      [
+        "GSM8K",
+        83.7,
+        81.7,
+        83.9
+      ],
+      [
+        "MATH",
+        54.7,
+        54.1,
+        54.7
+      ],
+      [
+        "EvalPlus",
+        59.5,
+        63.1,
+        60.2
+      ],
+      [
+        "CRUXEval-I-cot",
+        51.6,
+        56.0,
+        56.6
+      ],
+      [
+        "CRUXEval-O-cot",
+        61.5,
+        58.1,
+        62.0
+      ],
+      [
+        "C-Eval",
+        79.3,
+        79.1,
+        79.5
+      ],
+      [
+        "CMMLU",
+        79.5,
+        80.7,
+        80.8
+      ]
+    ],
+    "columns": [
+      "benchmark",
+      "MLA_score_percent_scale",
+      "GDN_H_score_percent_scale",
+      "Kimi_Linear_score_percent_scale"
+    ]
+  },
+  "kda_sft": {
+    "source": "https://arxiv.org/pdf/2510.26692v2#page=11",
+    "table": "Table 4",
+    "setting": "上述1.4T模型接相同SFT配方；各行沿用原任务指标。",
+    "rows": [
+      [
+        "BBH",
+        68.2,
+        68.5,
+        69.4
+      ],
+      [
+        "MMLU",
+        75.7,
+        75.6,
+        77.0
+      ],
+      [
+        "MMLU-Pro",
+        65.7,
+        64.8,
+        67.4
+      ],
+      [
+        "MMLU-Redux",
+        79.2,
+        78.7,
+        80.3
+      ],
+      [
+        "GPQA-Diamond Avg@8",
+        57.1,
+        58.6,
+        62.1
+      ],
+      [
+        "LiveBench Pass@1",
+        45.7,
+        46.4,
+        45.2
+      ],
+      [
+        "AIME2025 Avg@64",
+        20.6,
+        21.1,
+        21.3
+      ],
+      [
+        "MATH500",
+        80.8,
+        83.0,
+        81.2
+      ],
+      [
+        "HMMT2025 Avg@32",
+        11.3,
+        11.3,
+        12.5
+      ],
+      [
+        "PolyMath-en Avg@4",
+        41.3,
+        41.5,
+        43.6
+      ],
+      [
+        "LiveCodeBench v6 Pass@1",
+        25.1,
+        25.4,
+        26.0
+      ],
+      [
+        "EvalPlus",
+        62.6,
+        62.5,
+        61.0
+      ]
+    ],
+    "columns": [
+      "benchmark",
+      "MLA_original_task_metric_percent_scale",
+      "GDN_H_original_task_metric_percent_scale",
+      "Kimi_Linear_original_task_metric_percent_scale"
+    ]
+  },
+  "kda_long": {
+    "source": "https://arxiv.org/pdf/2510.26692v2#page=12",
+    "table": "Table 5",
+    "setting": "1.4T模型，128K上下文评估，论文给出的任务分数；平均值沿用论文，未重新加权。",
+    "rows": [
+      [
+        "RULER",
+        81.3,
+        80.5,
+        84.3
+      ],
+      [
+        "MRCR",
+        22.6,
+        23.9,
+        29.6
+      ],
+      [
+        "HELMET-ICL",
+        88.0,
+        85.5,
+        90.0
+      ],
+      [
+        "LongBench V2",
+        36.1,
+        32.6,
+        35.0
+      ],
+      [
+        "Frames",
+        60.5,
+        58.7,
+        58.8
+      ],
+      [
+        "RepoQA",
+        63.0,
+        63.0,
+        68.5
+      ],
+      [
+        "Long Code Arena / Lib",
+        32.8,
+        34.7,
+        37.1
+      ],
+      [
+        "Long Code Arena / Commit",
+        33.2,
+        30.5,
+        32.7
+      ],
+      [
+        "Avg.（论文报告）",
+        52.2,
+        51.2,
+        54.5
+      ]
+    ],
+    "columns": [
+      "benchmark",
+      "MLA_score",
+      "GDN_H_score",
+      "Kimi_Linear_score"
+    ]
+  },
+  "crosscheck2026": {
+    "source": "https://arxiv.org/html/2605.22791v1",
+    "table": "Tables 2–3",
+    "setting": "另一作者组的新方法论文；1.3B/100B FineWeb-Edu，纯递归模型；不是Kimi报告的混合设置。",
+    "rows": [
+      [
+        "WikiText PPL ↓",
+        16.4,
+        16.81
+      ],
+      [
+        "LAMBADA PPL ↓",
+        11.89,
+        11.68
+      ],
+      [
+        "LAMBADA + 常识任务平均分 ↑",
+        52.07,
+        52.28
+      ],
+      [
+        "S-NIAH-1 @8K 准确率(%) ↑",
+        97.6,
+        70.6
+      ]
+    ],
+    "columns": [
+      "metric_and_direction",
+      "GDN",
+      "KDA"
+    ]
+  },
+  "model_adoption": {
+    "verified_at": "2026-10-22",
+    "scope": "当前一代已公开权重、架构可核验的代表变体；采用证据，不等同于性能因果消融。",
+    "models": [
+      {
+        "name": "Qwen3.8-27B",
+        "route": "recurrent_linear_hybrid",
+        "linear_rule": "GDN",
+        "language_layers": 64,
+        "linear_layers": 48,
+        "other_layers": "16 Gated Attention",
+        "source": "https://huggingface.co/Qwen/Qwen3.8-27B#model-overview",
+        "params": "27B（稠密语言主干）",
+        "activated": "27B / token",
+        "release_date": "2026-08-14",
+        "release_label": "发布并开源",
+        "date_source": "https://github.com/QwenLM/Qwen3.8#news",
+        "parameter_source": "https://huggingface.co/Qwen/Qwen3.8-27B#model-overview",
+        "architecture_url": "https://huggingface.co/Qwen/Qwen3.8-27B#model-overview",
+        "architecture_label": "网络架构 · 层布局 ↗"
+      },
+      {
+        "name": "Qwen3.8-Flash-Next",
+        "route": "recurrent_linear_hybrid",
+        "linear_rule": "GDN",
+        "language_layers": 48,
+        "linear_layers": 36,
+        "other_layers": "12 Qwen Sparse Attention",
+        "source": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next#model-overview",
+        "params": "125B 主干 + 51B N-gram",
+        "activated": "6B / token",
+        "parameter_note": "另列 4B MTP 草稿模块；沿用官方分项。",
+        "release_date": "2026-08-26",
+        "release_label": "发布并开源",
+        "date_source": "https://qwen.ai/blog?id=qwen3.8-flash-next",
+        "parameter_source": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next#model-overview",
+        "architecture_url": "https://arxiv.org/html/2608.30320v1#S2",
+        "architecture_label": "网络架构 · 报告 §2 ↗"
+      },
+      {
+        "name": "Kimi-K3",
+        "route": "recurrent_linear_hybrid",
+        "linear_rule": "KDA",
+        "language_layers": 93,
+        "linear_layers": 69,
+        "other_layers": "24 Gated MLA",
+        "source": "https://huggingface.co/moonshotai/Kimi-K3",
+        "config": "https://huggingface.co/moonshotai/Kimi-K3/blob/main/config.json",
+        "params": "2.8T（官方总参）",
+        "activated": "104B / token",
+        "release_date": "2026-07-16",
+        "release_label": "首次发布",
+        "date_source": "https://www.kimi.com/en/help/agent/agent-overview",
+        "weights_date": "2026-07-27",
+        "weights_source": "https://www.kimi.com/en/help/agent/agent-overview",
+        "parameter_source": "https://huggingface.co/moonshotai/Kimi-K3#2-model-summary",
+        "architecture_url": "https://arxiv.org/html/2607.24653v1#S2",
+        "architecture_label": "网络架构 · 报告 §2 ↗"
+      },
+      {
+        "name": "GLM-5.3-Flash",
+        "route": "recurrent_linear_hybrid",
+        "linear_rule": "KDA",
+        "language_layers": 45,
+        "linear_layers": 34,
+        "other_layers": "11 DeepSeek Sparse Attention",
+        "source": "https://huggingface.co/zai-org/GLM-5.3-Flash",
+        "config": "https://huggingface.co/zai-org/GLM-5.3-Flash/blob/main/config.json",
+        "params": "320B（官方总参）",
+        "activated": "18B / token",
+        "release_date": "2026-08-26",
+        "release_label": "发布并开源",
+        "date_source": "https://z.ai/blog/glm-5.3-flash",
+        "parameter_source": "https://huggingface.co/zai-org/GLM-5.3-Flash",
+        "architecture_url": "https://z.ai/blog/glm-5.3-flash#:~:text=Architecture%20for%20Extreme%20Efficiency",
+        "architecture_label": "官方网络架构图 ↗"
+      },
+      {
+        "name": "DeepSeek-V4.1-Flash-1017",
+        "route": "compressed_sparse_attention",
+        "architecture": "CED + CSA2 + SWA; V4.1 architecture, 1017 minor update",
+        "update_date": "2026-10-17",
+        "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "architecture_source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash#introduction",
+        "date_source": "https://api-docs.deepseek.com/updates/#date-2026-10-17",
+        "params": "552B 骨干；196B Engram 单列",
+        "activated": "8B 输入处理 / 16B 逐步生成",
+        "parameter_note": "552B 为官方骨干口径，Engram 按官方单列。",
+        "release_date": "2026-10-17",
+        "release_label": "1017 版更新",
+        "initial_release_date": "2026-09-10",
+        "initial_release_source": "https://api-docs.deepseek.com/updates/#date-2026-09-10",
+        "parameter_source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash#introduction",
+        "architecture_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/DeepSeek_V41_Tech_Report.pdf",
+        "architecture_label": "网络架构 · 官方报告 ↗"
+      },
+      {
+        "name": "MiMo-V2.6-Pro-RL",
+        "route": "sliding_window_global_hybrid",
+        "language_layers": 70,
+        "swa_layers": 60,
+        "global_layers": 10,
+        "sliding_window_tokens": 128,
+        "source": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL#4-model-architecture",
+        "same_generation_flash": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL",
+        "params": "1.02T（语言主干）",
+        "activated": "42B / token",
+        "parameter_note": "视觉、音频编码器与 MTP 在报告中另列。",
+        "release_date": "2026-09-22",
+        "release_label": "系列发布并开源",
+        "date_source": "https://github.com/XiaomiMiMo/MiMo-Code/releases/tag/v0.1.15",
+        "parameter_source": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL#model-summary",
+        "architecture_url": "https://arxiv.org/html/2610.11959v1#S2",
+        "architecture_label": "网络架构图 · Figure 2 ↗"
+      }
+    ],
+    "parameter_convention": "官方报告分项口径；1B=1e9，1T=1e12。不同报告不默认包含视觉/音频/MTP等模块；DeepSeek不将骨干与单列Engram合成为统一checkpoint总量。"
+  }
+}

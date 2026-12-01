@@ -1,0 +1,471 @@
+{
+  "checked_at": "2026-10-23",
+  "experiment_status": "Author-reported; not independently reproduced. Interactive examples are original deterministic calculations.",
+  "models": [
+    {
+      "name": "DeepSeek-V4.1-Flash",
+      "tag": "CSA2 · 当前进展",
+      "stat": "跨层复用",
+      "desc": "在压缩稀疏注意力上进一步共享全局 KV，并通过 Full / Reindex / Reuse 层复用 Top-k 索引；本篇先学它的前身 CSA。",
+      "chapter": "csa",
+      "links": [
+        [
+          "官方架构与模型卡",
+          "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash#introduction"
+        ],
+        [
+          "技术报告",
+          "https://arxiv.org/html/2609.19969v1"
+        ]
+      ]
+    },
+    {
+      "name": "Qwen3.8-Flash-Next",
+      "tag": "GDN + QSA",
+      "stat": "36 + 12 层",
+      "desc": "48 层语言主干按 3 层 Gated DeltaNet、1 层 QSA 排布。递归记忆与按微块检索结合。",
+      "chapter": "qsa",
+      "links": [
+        [
+          "官方模型卡",
+          "https://huggingface.co/Qwen/Qwen3.8-Flash-Next#model-overview"
+        ],
+        [
+          "架构报告 §2.1.2",
+          "https://arxiv.org/html/2608.30320v1#S2.SS1.SSS2"
+        ]
+      ]
+    },
+    {
+      "name": "GLM-5.3-Flash",
+      "tag": "KDA + DSA 系列",
+      "stat": "34 + 11 层",
+      "desc": "官方配置含 34 个 KDA 层、11 个 deepseek_sparse_attention 层，并启用 index_kpool=4 的索引压缩；它是 DSA 系列变体。",
+      "chapter": "dsa",
+      "links": [
+        [
+          "官方模型配置",
+          "https://huggingface.co/zai-org/GLM-5.3-Flash/blob/main/config.json"
+        ],
+        [
+          "官方模型卡",
+          "https://huggingface.co/zai-org/GLM-5.3-Flash"
+        ]
+      ]
+    },
+    {
+      "name": "DeepSeek-V4-Flash / Pro",
+      "tag": "CSA + HCA + 局部滑窗",
+      "stat": "先压缩，再读取",
+      "desc": "CSA 对压缩 KV 做稀疏选择；HCA 更重地压缩、再读取所有压缩条目。两者辅以局部滑动窗口。",
+      "chapter": "csa",
+      "links": [
+        [
+          "官方模型卡",
+          "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash#introduction"
+        ],
+        [
+          "原报告 §2.3",
+          "https://arxiv.org/html/2606.19348v1#S2.SS3"
+        ]
+      ]
+    },
+    {
+      "name": "DeepSeek-V3.2 / V3.2-Exp",
+      "tag": "DSA + MLA · 演进起点",
+      "stat": "轻量索引器",
+      "desc": "在 MLA 基础上加入 Lightning Indexer 与细粒度 token 选择。保留它作为理解后续压缩与复用设计的起点。",
+      "chapter": "dsa",
+      "links": [
+        [
+          "官方报告 §2.1",
+          "https://arxiv.org/html/2512.02556v1#S2.SS1"
+        ],
+        [
+          "Exp 官方对照",
+          "https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp#introduction"
+        ]
+      ]
+    }
+  ],
+  "evidence": {
+    "dsa": {
+      "title": "稀疏化之后，质量大体保持",
+      "scope": "匹配训练配置的模型版本对照",
+      "intro": "V3.2-Exp 与 V3.1-Terminus 的部分 reasoning-mode 指标接近，具体任务有升有降。",
+      "tables": [
+        {
+          "caption": "官方 V3.2-Exp 模型卡 · 选取三项无工具评测",
+          "headers": [
+            "评测 ↑",
+            "V3.1-Terminus",
+            "V3.2-Exp"
+          ],
+          "rows": [
+            [
+              "MMLU-Pro",
+              85,
+              85
+            ],
+            [
+              "GPQA-Diamond",
+              80.7,
+              79.9
+            ],
+            [
+              "AIME 2025",
+              88.4,
+              89.3
+            ]
+          ]
+        }
+      ],
+      "conditions": "作者刻意对齐训练配置。这是最终任务分数，不是达到相同损失所需 steps 的收敛对照。",
+      "interpretation": "DSA 的价值在于降低长上下文读取成本的同时保持可用质量；这张表不支持“所有任务更好”。报告的 H800 服务成本曲线另含服务系统因素，不能改写成相对 FlashAttention 的单算子倍率。",
+      "sources": [
+        [
+          "官方质量表",
+          "https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp#introduction"
+        ],
+        [
+          "H800 服务成本图 · Figure 3",
+          "https://arxiv.org/html/2512.02556v1#S2.SS3"
+        ]
+      ]
+    },
+    "vsa": {
+      "title": "降低计算量，同时保留大部分生成质量",
+      "scope": "训练 FLOPs / DiT 推理 / VBench",
+      "intro": "VSA 提供了从头训练与已有模型微调两类证据。不同实验的倍率分别对应不同范围。",
+      "tables": [
+        {
+          "caption": "VSA §3.2–3.4 · 效率",
+          "headers": [
+            "实验条件",
+            "结果",
+            "口径"
+          ],
+          "rows": [
+            [
+              "410M DiT · 16,384 tokens · Top32/256",
+              "attention FLOPs ÷8",
+              "总训练 FLOPs ÷2.53"
+            ],
+            [
+              "Wan-1.3B · H100 · 61帧 · 448×832",
+              "31 s → 18 s",
+              "DiT 推理约 1.72×"
+            ],
+            [
+              "87.5% 稀疏 · head dim64 · 长序列",
+              ">6× vs FA3",
+              "包含粗分支的 attention"
+            ]
+          ]
+        },
+        {
+          "caption": "Table 2 · Wan-1.3B 同数据微调，VBench Total ↑",
+          "headers": [
+            "原始模型",
+            "Full attention 微调",
+            "VSA 微调"
+          ],
+          "rows": [
+            [
+              80.18,
+              81.57,
+              80.95
+            ]
+          ]
+        }
+      ],
+      "conditions": "31→18s 的基线是 full attention + torch.compile；不能把该基线写成明确的 FA3。算子 >6× 来自另一组 Fig.4 实验。",
+      "interpretation": "微调后的 VSA 高于原始模型，但低于相同数据下的 full-attention 微调版本。训练 FLOPs 的减少也不等于墙钟时间按同一比例减少。",
+      "sources": [
+        [
+          "Fig.2 / Table 2 / Fig.4",
+          "https://arxiv.org/html/2505.13389v1"
+        ]
+      ]
+    },
+    "vsa2": {
+      "title": "更细的路由，把较小预算用得更好",
+      "scope": "FA3 对照 / 人工评测",
+      "intro": "论文既报告算子加速，也报告模型级生成加速；效果指标同时展示运动、指令跟随和美学。",
+      "tables": [
+        {
+          "caption": "Fig.8 与 Table 2 Exp.7 · 分开看测试范围",
+          "headers": [
+            "范围",
+            "设置",
+            "加速"
+          ],
+          "rows": [
+            [
+              "Attention 模块",
+              "H800 · batch1 · 20 heads · dim128 · 220K · Top64",
+              "8.9× vs FA3"
+            ],
+            [
+              "端到端生成",
+              "720×1280 · 10秒 · 220K · Top64 · 95%稀疏",
+              "4.62×"
+            ]
+          ]
+        },
+        {
+          "caption": "Table 2 Exp.7 · T2V 相对 full attention 的人工净偏好",
+          "headers": [
+            "运动",
+            "指令跟随",
+            "美学"
+          ],
+          "rows": [
+            [
+              "+6.71%",
+              "−2.01%",
+              "+1.34%"
+            ]
+          ]
+        }
+      ],
+      "conditions": "8.9× 包含路由和粗/细分支，排除 QKV 投影。Table 2 的 4.62× 不直接套用 Fig.8 的硬件条件。人工分数=(good−bad)/149，不是胜率。",
+      "interpretation": "运动评价改善时，指令跟随仍可能下降。Fig.7e 中新路由 Top64 的 loss 低于旧路由 Top128，支持更好的预算利用；并不意味着整个 attention 的总耗时必然减半。",
+      "sources": [
+        [
+          "Fig.7 / Fig.8 / Table 2",
+          "https://arxiv.org/html/2609.32882v1"
+        ]
+      ]
+    },
+    "qsa": {
+      "title": "同模型对照中，长上下文收益尤其明显",
+      "scope": "Full attention 对照 / attention 模块速度",
+      "intro": "报告在 Qwen3.8-Flash-Next 的 full-attention 与 QSA 版本之间进行对照。",
+      "tables": [
+        {
+          "caption": "§2.1.2 · Tables 2–3，分数越高越好",
+          "headers": [
+            "评测",
+            "Full Attention",
+            "QSA"
+          ],
+          "rows": [
+            [
+              "八项短任务均分",
+              75.9,
+              76.8
+            ],
+            [
+              "RULER · 512K–1M",
+              90.08,
+              93
+            ],
+            [
+              "MRCR · 512K · 8 needles",
+              30.66,
+              40.53
+            ],
+            [
+              "MRCR · 1M · 8 needles",
+              20.71,
+              26.44
+            ]
+          ]
+        },
+        {
+          "caption": "Figure 6 · 1M 上下文，含索引器与稀疏主 attention",
+          "headers": [
+            "阶段",
+            "加速",
+            "基线与设置"
+          ],
+          "rows": [
+            [
+              "Prefill",
+              "7.6×",
+              "FlashInfer paged GQA；最后16K chunk；batch1"
+            ],
+            [
+              "Decode",
+              "4.9×",
+              "FlashInfer paged GQA；batch4；next_n=4，含3步MTP"
+            ]
+          ]
+        }
+      ],
+      "conditions": "QSA 使用4-token微块、2,048 token预算、4个索引query头。速度图对应 attention 模块；所核验图注及段落未注明 GPU 型号。",
+      "interpretation": "这些数值支持该配置中的效果与效率收益，不是相对 FA3 的端到端加速，也不是把全部模型改进都归因于 QSA。",
+      "sources": [
+        [
+          "Tables 2–3 / Figure 6",
+          "https://arxiv.org/html/2608.30320v1#S2.SS1.SSS2"
+        ],
+        [
+          "速度图 · PDF 第9页",
+          "https://arxiv.org/pdf/2608.30320v1#page=9"
+        ]
+      ]
+    },
+    "csa": {
+      "title": "采用 CSA 的混合架构，长上下文成本怎样变化？",
+      "scope": "V4-Pro 对 V3.2 · 配置级对比",
+      "intro": "在 1M token 上下文下，V4-Pro 的推理计算与 KV 缓存显著小于 V3.2。",
+      "tables": [
+        {
+          "caption": "DeepSeek-V4 · Figure 1 / §2.3.4，以 V3.2=100% 归一化",
+          "headers": [
+            "指标",
+            "V3.2",
+            "V4-Pro"
+          ],
+          "rows": [
+            [
+              "单 token 推理 FLOPs",
+              "100%",
+              "27%"
+            ],
+            [
+              "KV cache",
+              "100%",
+              "10%"
+            ]
+          ]
+        }
+      ],
+      "conditions": "这是 CSA + HCA、KV 共享、精度等整体架构设计的组合结果。序列长度固定为 1M。",
+      "interpretation": "可说明采用压缩稀疏机制的系统有实际用途；它没有隔离 CSA 的单因素贡献。FLOPs 比与缓存比不能直接转换成 3.7× 或 10× 的实际推理速度。",
+      "sources": [
+        [
+          "Figure 1 / §2.3.4",
+          "https://arxiv.org/html/2606.19348v1#S2.SS3.SSS4"
+        ]
+      ]
+    },
+    "sol": {
+      "title": "无需微调，在速度与生成质量之间取得折中",
+      "scope": "H100 / FA3 / 算子与端到端分别报告",
+      "intro": "SOL 在已有视频模型中替换 attention。下表沿用论文 Table 1 的 VBench AVG 定义，不与其他论文的 Total 分数横向混排。",
+      "tables": [
+        {
+          "caption": "Table 1 · H100，dense FA3 与 SOL，VBench AVG ↑",
+          "headers": [
+            "模型与视频设置",
+            "Dense",
+            "SOL",
+            "端到端加速"
+          ],
+          "rows": [
+            [
+              "Wan2.1-14B · 720p · 81帧",
+              75.9,
+              76.13,
+              "2.02×"
+            ],
+            [
+              "HunyuanVideo-13B · 720p · 129帧",
+              77.06,
+              76.81,
+              "2.12×"
+            ]
+          ]
+        },
+        {
+          "caption": "Figure 5(a) · attention kernel，独立于上面的端到端结果",
+          "headers": [
+            "硬件",
+            "长度 / 稀疏率",
+            "对照结果"
+          ],
+          "rows": [
+            [
+              "H100",
+              "128K / 90%",
+              "5.41× vs FA3"
+            ]
+          ]
+        }
+      ],
+      "conditions": "Wan / Hunyuan 的前20%去噪步及第一层保持 dense；精算块为64×64。表中两个模型的实际稀疏率分别为85.12%和85.80%，不同于 kernel 行的90%。",
+      "interpretation": "Wan 的平均分略升、Hunyuan 略降，说明近似有取舍。Sol-Engine 叠加缓存与其他优化后的约5×端到端收益，不能全算作 SOL 单独带来的加速。",
+      "sources": [
+        [
+          "Table 1 / Figure 5 / Appendix A",
+          "https://arxiv.org/html/2607.24027v1"
+        ],
+        [
+          "官方视频对照",
+          "https://nvlabs.github.io/Sana/Sol-Attn/"
+        ]
+      ]
+    }
+  },
+  "references": [
+    [
+      "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+      "Dao et al. · 2022",
+      "https://arxiv.org/abs/2205.14135",
+      "理解精确 attention 的 I/O 优化，与稀疏化的关系。"
+    ],
+    [
+      "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models",
+      "DeepSeek-AI · 2025 · v1",
+      "https://arxiv.org/html/2512.02556v1",
+      "DSA 索引器、训练流程与服务成本。"
+    ],
+    [
+      "DeepSeek-V3.2-Exp 官方模型卡",
+      "DeepSeek-AI · 2025",
+      "https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp",
+      "与 V3.1-Terminus 对齐配置的质量对照。"
+    ],
+    [
+      "Faster Video Diffusion with Trainable Sparse Attention",
+      "Zhang et al. · 2025 · v1",
+      "https://arxiv.org/html/2505.13389v1",
+      "VSA 粗细分支、训练及 Wan 微调。"
+    ],
+    [
+      "Improving Video Sparse Attention with Fine-grained Router and Sparse Rebasing",
+      "VSA2 · 2026 · v1",
+      "https://arxiv.org/html/2609.32882v1",
+      "细路由、序列级预算、人工评测与加速。"
+    ],
+    [
+      "On the Design of Qwen3.8-Next Architecture: Evaluation, Efficiency, and Training Stability",
+      "Qwen Team · 2026 · v1",
+      "https://arxiv.org/html/2608.30320v1",
+      "QSA 模块、训练、full attention 对照。"
+    ],
+    [
+      "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence",
+      "DeepSeek-AI · 2026 · v1",
+      "https://arxiv.org/html/2606.19348v1",
+      "CSA / HCA、压缩器与混合架构成本。"
+    ],
+    [
+      "DeepSeek-V4 · Transformers 实现说明",
+      "Hugging Face Transformers",
+      "https://huggingface.co/docs/transformers/en/model_doc/deepseek_v4",
+      "共享 K=V、滑窗、压缩与缓存实现。"
+    ],
+    [
+      "Sol-Attn: Accelerating Video Generation Inference via On-the-Fly Attention Sparsification",
+      "Li et al. · NVIDIA · 2026 · v1",
+      "https://arxiv.org/html/2607.24027v1",
+      "阈值路由、近似纠偏、质量与速度。"
+    ],
+    [
+      "Sol-Attn 官方项目",
+      "NVIDIA Research",
+      "https://nvlabs.github.io/Sana/Sol-Attn/",
+      "可观看 dense / SOL 视频对照，并访问代码。"
+    ],
+    [
+      "VisualGen Sparse Attention · SOL 集成",
+      "NVIDIA TensorRT-LLM",
+      "https://github.com/NVIDIA/TensorRT-LLM/blob/main/docs/source/features/visualgen-sparse-attention.md#sol-attention",
+      "框架后端、融合与分阶段实现、适用条件。"
+    ]
+  ]
+}

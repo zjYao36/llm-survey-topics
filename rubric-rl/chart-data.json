@@ -1,0 +1,8 @@
+{
+  "as_of": "2026-11-08",
+  "panels": [
+    {"id":"rar","source":"M01","url":"https://arxiv.org/html/2507.17746v2","locator":"Table 1, sections 4.2 and 6","metric":"HealthBench-1k score","unit":"percent","labels":["无参考标准","参考引导标准"],"values":[32.0,35.9],"conditions":"Qwen2.5-7B; GRPO; implicit reward; gpt-4o-mini reward judge; HealthBench 3.5k train / 1k held-out","uncertainty":"Only point estimates reported in this table."},
+    {"id":"rubricbench","source":"F05","url":"https://arxiv.org/html/2603.01562v1","locator":"Table 3, sections 4.1 and 4.3","metric":"Preference-pair judgment accuracy","unit":"percent","labels":["自生成标准","人工标准"],"values":[54.6,82.9],"conditions":"GPT-5.1 judge; 1147 preference pairs; fixed backbone, verification, prompts and decoding","uncertainty":"Only point estimates reported in this table."},
+    {"id":"prorubric","source":"F03","url":"https://arxiv.org/html/2609.38847v1","locator":"Table 3, sections 5.1-5.3, Appendices B and C","unit":"percent","labels":["Base","Rubric RL","ProRubric"],"conditions":"Qwen3-4B non-thinking; medical domain; GRPO 300 steps; Doubao-mini training judge; DeepSeek-V4-Pro evaluation judge; trained methods averaged over 3 seeds; base is one checkpoint","metrics":[{"name":"适切性","english":"Appropriateness","values":[54.1,26.0,36.8],"reported_plus_minus":[null,2.2,2.7]},{"name":"覆盖度","english":"Coverage","values":[26.6,32.1,35.0],"reported_plus_minus":[null,1.2,1.4]}],"uncertainty":"Error bars preserve the plus/minus values reported in Table 3 (3 training seeds), not 95% confidence intervals. Appropriateness values can be reproduced as sample SD from reported seeds; Table 3 does not explicitly label the statistic for all metrics."}
+  ]
+}
